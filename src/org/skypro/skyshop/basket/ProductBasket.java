@@ -5,6 +5,7 @@ import org.skypro.skyshop.product.Product;
 public class ProductBasket {
     private String accountName;
     private Product[] productList = new Product[5];
+    private int countProduct = 0;
 
     public ProductBasket(String accountName) {
         if (accountName == null || accountName.isEmpty()) {
@@ -14,17 +15,17 @@ public class ProductBasket {
     }
 
     public void addProduct(Product product) {
-        if (this.productList[4] != null) {
+        if (countProduct == productList.length) {
             System.out.println("Невозможно добавить продукт");
         } else {
             for (int i = 0; i <= this.productList.length - 1; i++) {
                 if (this.productList[i] == null) {
                     this.productList[i] = product;
+                    countProduct++;
                     break;
                 }
             }
         }
-
     }
 
     public int getTotalPrice() {
@@ -44,7 +45,7 @@ public class ProductBasket {
             }
         }
 
-        if (this.getTotalPrice() == 0) {
+        if (this.countProduct == 0) {
             System.out.println("В корзине пусто");
         } else {
             System.out.println("Итого: " + this.getTotalPrice());
@@ -67,6 +68,7 @@ public class ProductBasket {
     public void clearBasket() {
         for (int i = 0; i <= this.productList.length - 1; i++) {
             this.productList[i] = null;
+            countProduct--;
         }
     }
 }
