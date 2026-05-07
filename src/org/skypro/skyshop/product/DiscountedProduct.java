@@ -20,7 +20,7 @@ public class DiscountedProduct extends Product {
     }
 
     public String toString() {
-        return this.getProductName() + " со скидкой: " + this.getProductPrice() + " (" + this.getDiscountPercent() + "%)";
+        return this.getProductName() + ": " + this.getProductPrice() + " (" + this.getDiscountPercent() + "%)";
     }
 
     @Override

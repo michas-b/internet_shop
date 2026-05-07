@@ -14,7 +14,7 @@ public class FixPriceProduct extends Product {
 
     @Override
     public String toString() {
-        return super.getProductName() + " c фиксированной ценой: Фиксированная цена " + this.getProductPrice();
+        return super.getProductName() + ": Фиксированная цена " + this.getProductPrice();
     }
 
     @Override
