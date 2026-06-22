@@ -14,7 +14,7 @@ import java.util.Map;
 public class App {
     public static void main(String[] args) {
 
-        SimpleProduct battery = new SimpleProduct("батаерйка", 100);
+        SimpleProduct battery = new SimpleProduct("батарейка", 100);
         SimpleProduct toy = new SimpleProduct("игрушка", 300);
         FixPriceProduct iceСream = new FixPriceProduct("мороженное");
         SimpleProduct phone = new SimpleProduct("телефон", 1000);
@@ -39,18 +39,26 @@ public class App {
         System.out.println("Итоговая стоимость пустой корзины: " + basketMisha.getTotalPrice()); // Получение стоимости пустой корзины.
         System.out.println("Поиск в корзине мороженное: " + basketMisha.searchProduct("мороженное")); // Поиск товара по имени в пустой корзине.
 
-        SearchEngine searchEngine = new SearchEngine(6);
-        searchEngine.addSearchable(battery);
-        searchEngine.addSearchable(toy);
-        searchEngine.addSearchable(iceСream);
-        searchEngine.addSearchable(phone);
-        Article batteryArticle = new Article("battery", "батаерйка");
-        searchEngine.addSearchable(batteryArticle);
-        Article toyArticle = new Article("toy", "игрушка");
-        searchEngine.addSearchable(toyArticle);
-        searchEngine.addSearchable(car);
+        SearchEngine searchEngine = new SearchEngine(16);
 
-        Searchable[] resultsSearch = searchEngine.search("батаерйка");
+        System.out.println("addSearchable(toy) = " + searchEngine.addSearchable(toy));
+        System.out.println("addSearchable(iceСream) = " + searchEngine.addSearchable(iceСream));
+        System.out.println("addSearchable(iceСream) = " + searchEngine.addSearchable(iceСream));
+        System.out.println("addSearchable(iceСream) = " + searchEngine.addSearchable(iceСream));
+        System.out.println("addSearchable(phone) = " + searchEngine.addSearchable(phone));
+        Article batteryArticle = new Article("battery", "батарея");
+        System.out.println("addSearchable(batteryArticle) = " + searchEngine.addSearchable(batteryArticle));
+        System.out.println("addSearchable(batteryArticle) = " + searchEngine.addSearchable(batteryArticle));
+        System.out.println("addSearchable(batteryArticle) = " + searchEngine.addSearchable(batteryArticle));
+        System.out.println("addSearchable(batteryArticle) = " + searchEngine.addSearchable(batteryArticle));
+        System.out.println("addSearchable(batteryArticle) = " + searchEngine.addSearchable(batteryArticle));
+        System.out.println("addSearchable(batteryArticle) = " + searchEngine.addSearchable(batteryArticle));
+        Article toyArticle = new Article("toy", "игрушка");
+        System.out.println("addSearchable(toyArticle) = " + searchEngine.addSearchable(toyArticle));
+        System.out.println("addSearchable(car) = " + searchEngine.addSearchable(car));
+
+        Searchable[] resultsSearch = searchEngine.search("toy");
+
         for (int i = 0; i < resultsSearch.length; i++) {
             if (resultsSearch[i] != null) {
                 System.out.println(resultsSearch[i].getStringRepresentation());

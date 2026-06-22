@@ -30,7 +30,7 @@ public class Article implements Searchable {
 
     @Override
     public String getSearchTerm() {
-        return this.toString();
+        return this.articleName;
     }
 
     @Override

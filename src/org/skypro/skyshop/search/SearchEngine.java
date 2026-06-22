@@ -12,30 +12,44 @@ public class SearchEngine implements Searchable {
 
     public Searchable[] search(String query) {
         Searchable[] resultSearch = new Searchable[5];
-        for (int i = 0; i < 4; i++) {
-            if (query == null || query.trim().isEmpty()) {
-                resultSearch[i] = null;
-            }
-            else if (query.contains(this.arreySearchable[i].getSearchTerm())) {
-                resultSearch[i] = this.arreySearchable[i];
+        int countResult = 0;
+        for (int i = 0; i < this.arreySearchable.length; i++) {
+            if (query == null || query.trim().isEmpty() || this.arreySearchable[i] == null) {
+                resultSearch[countResult] = null;
+            } else if (query.contains(this.arreySearchable[i].getSearchTerm())) {
+                resultSearch[countResult] = this.arreySearchable[i];
+                countResult++;
+                if (countResult == 5) {
+                    break;
+                }
             }
         }
         return resultSearch;
     }
 
     public boolean addSearchable(Searchable searchableItem) {
+        boolean result = false;
         if (searchableItem == null) {
             return false;
         }
         for (int i = 0; i <= this.arreySearchable.length - 1; i++) {
             if (this.arreySearchable[i] == null) {
                 this.arreySearchable[i] = searchableItem;
+                result = true;
                 break;
             }
         }
-        return true;
+        return result;
     }
 
+    //тест
+    public void printSearchable() {
+        for (int i = 0; i < this.arreySearchable.length; i++) {
+            System.out.println("[ " + this.arreySearchable[i].getSearchTerm() + "]");
+        }
+    }
+
+    //
     @Override
     public String getSearchTerm() {
         return "";
