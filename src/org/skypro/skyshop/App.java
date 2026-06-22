@@ -4,6 +4,9 @@ import org.skypro.skyshop.basket.ProductBasket;
 import org.skypro.skyshop.product.SimpleProduct;
 import org.skypro.skyshop.product.DiscountedProduct;
 import org.skypro.skyshop.product.FixPriceProduct;
+import org.skypro.skyshop.article.Article;
+import org.skypro.skyshop.search.SearchEngine;
+import org.skypro.skyshop.search.Searchable;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -35,5 +38,23 @@ public class App {
         basketMisha.printBasket(); // Печать содержимого пустой корзины.
         System.out.println("Итоговая стоимость пустой корзины: " + basketMisha.getTotalPrice()); // Получение стоимости пустой корзины.
         System.out.println("Поиск в корзине мороженное: " + basketMisha.searchProduct("мороженное")); // Поиск товара по имени в пустой корзине.
+
+        SearchEngine searchEngine = new SearchEngine(6);
+        searchEngine.addSearchable(battery);
+        searchEngine.addSearchable(toy);
+        searchEngine.addSearchable(iceСream);
+        searchEngine.addSearchable(phone);
+        Article batteryArticle = new Article("battery", "батаерйка");
+        searchEngine.addSearchable(batteryArticle);
+        Article toyArticle = new Article("toy", "игрушка");
+        searchEngine.addSearchable(toyArticle);
+        searchEngine.addSearchable(car);
+
+        Searchable[] resultsSearch = searchEngine.search("battery");
+        for (int i = 0; i < resultsSearch.length; i++) {
+            if (resultsSearch[i] != null) {
+                System.out.println(resultsSearch[i].getStringRepresentation());
+            }
+        }
     }
 }

@@ -1,8 +1,8 @@
 package org.skypro.skyshop.product;
+import org.skypro.skyshop.search.Searchable;
 
-public abstract class Product {
+public abstract class Product implements Searchable {
     private final String productName;
-
 
     public Product(String productName) {
         if (productName == null || productName.isBlank()) {
@@ -22,5 +22,20 @@ public abstract class Product {
     public abstract int getProductPrice();
 
     public abstract boolean isSpecial();
+
+    @Override
+    public String getNameSearchable() {
+        return this.getProductName();
+    }
+
+    @Override
+    public String getSearchTerm() {
+        return this.getProductName();
+    }
+
+    @Override
+    public String getTypeSearchable() {
+        return "PRODUCT";
+    }
 
 }
