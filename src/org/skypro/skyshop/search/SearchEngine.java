@@ -12,17 +12,12 @@ public class SearchEngine implements Searchable {
 
     public Searchable[] search(String query) {
         Searchable[] resultSearch = new Searchable[5];
-        if (query == null || query.trim().isEmpty()) {
-            return null;
-        }
-        int countResult = 0;
-        for (int i = 0; i < this.arreySearchable.length; i++) {
-            if (query.contains(this.arreySearchable[i].getSearchTerm())) {
-                resultSearch[countResult] = this.arreySearchable[i];
-                countResult++;
+        for (int i = 0; i < 4; i++) {
+            if (query == null || query.trim().isEmpty()) {
+                resultSearch[i] = null;
             }
-            if (countResult == 5) {
-                break;
+            else if (query.contains(this.arreySearchable[i].getSearchTerm())) {
+                resultSearch[i] = this.arreySearchable[i];
             }
         }
         return resultSearch;

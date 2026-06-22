@@ -50,10 +50,17 @@ public class App {
         searchEngine.addSearchable(toyArticle);
         searchEngine.addSearchable(car);
 
-        Searchable[] resultsSearch = searchEngine.search("battery");
+        Searchable[] resultsSearch = searchEngine.search("батаерйка");
         for (int i = 0; i < resultsSearch.length; i++) {
             if (resultsSearch[i] != null) {
                 System.out.println(resultsSearch[i].getStringRepresentation());
+            }
+        }
+
+        Searchable[] resultsSearchNull = searchEngine.search(null);
+        for (int i = 0; i < resultsSearchNull.length; i++) {
+            if (resultsSearchNull[i] != null) {
+                System.out.println(resultsSearchNull[i].getStringRepresentation());
             }
         }
     }

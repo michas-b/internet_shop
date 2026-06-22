@@ -3,8 +3,8 @@ package org.skypro.skyshop.article;
 import org.skypro.skyshop.search.Searchable;
 
 public class Article implements Searchable {
-    String articleName;
-    String articleText;
+    private final String articleName;
+    private final String articleText;
 
     public Article(String articleName, String articleText) {
         if ((articleName == null || articleName.isBlank()) || (articleText == null || articleText.isBlank())) {
@@ -30,7 +30,7 @@ public class Article implements Searchable {
 
     @Override
     public String getSearchTerm() {
-        return this.getNameSearchable();
+        return this.toString();
     }
 
     @Override
