@@ -1,18 +1,14 @@
 package org.skypro.skyshop.product;
+import org.skypro.skyshop.search.Searchable;
 
-public class Product {
+public abstract class Product implements Searchable {
     private final String productName;
-    private final int productPrice;
 
-    public Product(String productName, int productPrice) {
+    public Product(String productName) {
         if (productName == null || productName.isBlank()) {
             throw new IllegalArgumentException("Название продукта не может быть пустым");
         }
-        if (productPrice < 0) {
-            throw new IllegalArgumentException("Стоимость не может быть отрицательной");
-        }
         this.productName = productName;
-        this.productPrice = productPrice;
     }
 
     public String getProductName() {
@@ -23,8 +19,23 @@ public class Product {
         }
     }
 
-    public int getProductPrice() {
-        return productPrice;
+    public abstract int getProductPrice();
+
+    public abstract boolean isSpecial();
+
+    @Override
+    public String getNameSearchable() {
+        return this.getProductName();
+    }
+
+    @Override
+    public String getSearchTerm() {
+        return this.getProductName();
+    }
+
+    @Override
+    public String getTypeSearchable() {
+        return "PRODUCT";
     }
 
 }
