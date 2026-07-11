@@ -1,4 +1,5 @@
 package org.skypro.skyshop.product;
+
 import org.skypro.skyshop.search.Searchable;
 
 public abstract class Product implements Searchable {
@@ -7,8 +8,9 @@ public abstract class Product implements Searchable {
     public Product(String productName) {
         if (productName == null || productName.isBlank()) {
             throw new IllegalArgumentException("Название продукта не может быть пустым");
+        } else {
+            this.productName = productName;
         }
-        this.productName = productName;
     }
 
     public String getProductName() {

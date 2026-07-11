@@ -8,9 +8,6 @@ import org.skypro.skyshop.article.Article;
 import org.skypro.skyshop.search.SearchEngine;
 import org.skypro.skyshop.search.Searchable;
 
-import java.util.HashMap;
-import java.util.Map;
-
 public class App {
     public static void main(String[] args) {
 
@@ -42,6 +39,8 @@ public class App {
         SearchEngine searchEngine = new SearchEngine(16);
 
         System.out.println("addSearchable(toy) = " + searchEngine.addSearchable(toy));
+        System.out.println("addSearchable(toy) = " + searchEngine.addSearchable(toy));
+        System.out.println("addSearchable(toy) = " + searchEngine.addSearchable(toy));
         System.out.println("addSearchable(iceСream) = " + searchEngine.addSearchable(iceСream));
         System.out.println("addSearchable(iceСream) = " + searchEngine.addSearchable(iceСream));
         System.out.println("addSearchable(iceСream) = " + searchEngine.addSearchable(iceСream));
@@ -56,8 +55,9 @@ public class App {
         Article toyArticle = new Article("toy", "игрушка");
         System.out.println("addSearchable(toyArticle) = " + searchEngine.addSearchable(toyArticle));
         System.out.println("addSearchable(car) = " + searchEngine.addSearchable(car));
+        System.out.println("addSearchable(car) = " + searchEngine.addSearchable(car));
 
-        Searchable[] resultsSearch = searchEngine.search("toy");
+        Searchable[] resultsSearch = searchEngine.search("car");
 
         for (int i = 0; i < resultsSearch.length; i++) {
             if (resultsSearch[i] != null) {
@@ -70,6 +70,37 @@ public class App {
             if (resultsSearchNull[i] != null) {
                 System.out.println(resultsSearchNull[i].getStringRepresentation());
             }
+        }
+        //  исключения
+        try {
+            FixPriceProduct exeptProd = new FixPriceProduct(null);
+        } catch (Exception exeption) {
+            System.out.println(exeption.getMessage());
+        }
+        try {
+            SimpleProduct exeptProd1 = new SimpleProduct("null", -19);
+        } catch (Exception exeption) {
+            System.out.println(exeption.getMessage());
+        }
+        try {
+            DiscountedProduct exeptProd2 = new DiscountedProduct("null", 19, 101);
+        } catch (Exception exeption) {
+            System.out.println(exeption.getMessage());
+        }
+        try {
+            System.out.println(searchEngine.bestSearchable("toy").getStringRepresentation());
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+        try {
+            System.out.println(searchEngine.bestSearchable("abc").getSearchTerm());
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+        try {
+            System.out.println(searchEngine.bestSearchable("t").getSearchTerm());
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
         }
     }
 }

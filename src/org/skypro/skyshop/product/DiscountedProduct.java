@@ -6,8 +6,14 @@ public class DiscountedProduct extends Product {
 
     public DiscountedProduct(String productName, int productPrice, int discountPercent) {
         super(productName);
-        this.productBasePrice = productPrice;
-        this.discountPercent = discountPercent;
+        if (productPrice <= 0) {
+            throw new IllegalArgumentException("Базовая цена не может быть равной или меньше 0");
+        } else if (discountPercent < 0 || discountPercent > 100) {
+            throw new IllegalArgumentException("Скидка должна быть в диапозоне от 0% до 100%");
+        } else {
+            this.productBasePrice = productPrice;
+            this.discountPercent = discountPercent;
+        }
     }
 
     @Override

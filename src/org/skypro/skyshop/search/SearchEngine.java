@@ -42,6 +42,38 @@ public class SearchEngine implements Searchable {
         return result;
     }
 
+    public Searchable bestSearchable(String search) throws BestResultNotFound {
+        int count;
+        int index;
+        int countBestResult = 0;
+        int indexBestResult = 0;
+
+        for (int i = 0; i < this.arreySearchable.length; i++) {
+
+            if (search == null || this.arreySearchable[i] == null) {
+                continue;
+            } else {
+                count = 0;
+                index = 0;
+                int indexSubString = this.arreySearchable[i].getSearchTerm().indexOf(search, index);
+                while (indexSubString != -1) {
+                    count++;
+                    index = indexSubString + search.length();
+                    indexSubString = this.arreySearchable[i].getSearchTerm().indexOf(search, index);
+                }
+                if (count > countBestResult) {
+                    indexBestResult = i;
+                    countBestResult++;
+                }
+            }
+        }
+        if (indexBestResult == 0) {
+            throw new BestResultNotFound("По запросу [" + search + "] не найдено совпадений");
+        } else {
+            return this.arreySearchable[indexBestResult];
+        }
+    }
+
     //тест
     public void printSearchable() {
         for (int i = 0; i < this.arreySearchable.length; i++) {

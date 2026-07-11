@@ -5,10 +5,11 @@ public class SimpleProduct extends Product {
 
     public SimpleProduct(String productName, int productPrice) {
         super(productName);
-        if (productPrice < 0) {
-            throw new IllegalArgumentException("Стоимость не может быть отрицательной");
+        if (productPrice <= 0) {
+            throw new IllegalArgumentException("Стоимость должна быть больше 0");
+        } else {
+            this.productPrice = productPrice;
         }
-        this.productPrice = productPrice;
     }
 
     @Override
