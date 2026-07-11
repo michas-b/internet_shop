@@ -1,6 +1,10 @@
 package org.skypro.skyshop.basket;
 
+
 import org.skypro.skyshop.product.Product;
+import org.skypro.skyshop.product.SimpleProduct;
+import org.skypro.skyshop.product.DiscountedProduct;
+import org.skypro.skyshop.product.FixPriceProduct;
 
 public class ProductBasket {
     private String accountName;
@@ -39,9 +43,24 @@ public class ProductBasket {
     }
 
     public void printBasket() {
+        int countSpecialProduct = 0;
+
         for (int i = 0; i <= this.productList.length - 1; i++) {
             if (this.productList[i] != null) {
-                System.out.println(this.productList[i].getProductName() + ": " + this.productList[i].getProductPrice());
+                if (productList[i].getClass() == SimpleProduct.class) {
+                    SimpleProduct sP = (SimpleProduct) productList[i];
+                    System.out.println(sP.toString());
+                } else if (productList[i].getClass() == DiscountedProduct.class) {
+                    DiscountedProduct dP = (DiscountedProduct) productList[i];
+                    System.out.println(dP.toString());
+                } else if (productList[i].getClass() == FixPriceProduct.class) {
+                    FixPriceProduct fP = (FixPriceProduct) productList[i];
+                    System.out.println(fP.toString());
+                }
+
+                if (productList[i].isSpecial()) {
+                    countSpecialProduct++;
+                }
             }
         }
 
@@ -49,6 +68,7 @@ public class ProductBasket {
             System.out.println("В корзине пусто");
         } else {
             System.out.println("Итого: " + this.getTotalPrice());
+            System.out.println("Специальных товаров: " + countSpecialProduct);
         }
     }
 
