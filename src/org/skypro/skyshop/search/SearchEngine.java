@@ -1,26 +1,26 @@
 package org.skypro.skyshop.search;
 
-public class SearchEngine implements Searchable {
-    private final Searchable[] arreySearchable;
+import org.skypro.skyshop.product.Product;
 
-    public SearchEngine(int sizeSearchable) {
-        if (sizeSearchable <= 0) {
-            throw new IllegalArgumentException("Размер массива должен быть больше 0");
-        }
-        this.arreySearchable = new Searchable[sizeSearchable];
+import java.util.LinkedList;
+
+
+public class SearchEngine implements Searchable {
+    private final LinkedList<Searchable> arreySearchable;
+
+
+    public SearchEngine() {
+        this.arreySearchable = new LinkedList<>();
     }
 
-    public Searchable[] search(String query) {
-        Searchable[] resultSearch = new Searchable[5];
-        int countResult = 0;
-        for (int i = 0; i < this.arreySearchable.length; i++) {
-            if (query == null || query.trim().isEmpty() || this.arreySearchable[i] == null) {
-                resultSearch[countResult] = null;
-            } else if (query.contains(this.arreySearchable[i].getSearchTerm())) {
-                resultSearch[countResult] = this.arreySearchable[i];
-                countResult++;
-                if (countResult == 5) {
-                    break;
+    public LinkedList<Searchable> search(String query) {
+        LinkedList<Searchable> resultSearch = new LinkedList<>();
+        if (arreySearchable == null || query == null) {
+            return resultSearch;
+        } else {
+            for (Searchable searchable : arreySearchable) {
+                if (query.contains(searchable.getSearchTerm())) {
+                    resultSearch.add(searchable);
                 }
             }
         }
@@ -29,15 +29,11 @@ public class SearchEngine implements Searchable {
 
     public boolean addSearchable(Searchable searchableItem) {
         boolean result = false;
-        if (searchableItem == null) {
-            return false;
-        }
-        for (int i = 0; i <= this.arreySearchable.length - 1; i++) {
-            if (this.arreySearchable[i] == null) {
-                this.arreySearchable[i] = searchableItem;
-                result = true;
-                break;
-            }
+        try {
+            this.arreySearchable.add(searchableItem);
+            result = true;
+        } catch (Exception e) {
+            result = false;
         }
         return result;
     }
@@ -46,42 +42,29 @@ public class SearchEngine implements Searchable {
         int count;
         int index;
         int countBestResult = 0;
-        int indexBestResult = 0;
+        Searchable bestResult = null;
 
-        for (int i = 0; i < this.arreySearchable.length; i++) {
-
-            if (search == null || this.arreySearchable[i] == null) {
-                continue;
-            } else {
-                count = 0;
-                index = 0;
-                int indexSubString = this.arreySearchable[i].getSearchTerm().indexOf(search, index);
-                while (indexSubString != -1) {
-                    count++;
-                    index = indexSubString + search.length();
-                    indexSubString = this.arreySearchable[i].getSearchTerm().indexOf(search, index);
-                }
-                if (count > countBestResult) {
-                    indexBestResult = i;
-                    countBestResult++;
-                }
+        for (Searchable searchable : arreySearchable) {
+            count = 0;
+            index = 0;
+            int indexSubString = searchable.getSearchTerm().indexOf(search, index);
+            while (indexSubString != -1) {
+                count++;
+                index = indexSubString + search.length();
+                indexSubString = searchable.getSearchTerm().indexOf(search, index);
+            }
+            if (count > countBestResult) {
+                bestResult = searchable;
+                countBestResult++;
             }
         }
-        if (indexBestResult == 0) {
+        if (bestResult == null) {
             throw new BestResultNotFound("По запросу [" + search + "] не найдено совпадений");
         } else {
-            return this.arreySearchable[indexBestResult];
+            return bestResult;
         }
     }
 
-    //тест
-    public void printSearchable() {
-        for (int i = 0; i < this.arreySearchable.length; i++) {
-            System.out.println("[ " + this.arreySearchable[i].getSearchTerm() + "]");
-        }
-    }
-
-    //
     @Override
     public String getSearchTerm() {
         return "";

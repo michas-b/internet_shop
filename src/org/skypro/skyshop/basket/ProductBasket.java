@@ -6,9 +6,13 @@ import org.skypro.skyshop.product.SimpleProduct;
 import org.skypro.skyshop.product.DiscountedProduct;
 import org.skypro.skyshop.product.FixPriceProduct;
 
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+
 public class ProductBasket {
     private String accountName;
-    private Product[] productList = new Product[5];
+    private LinkedList<Product> productList = new LinkedList<>();
     private int countProduct = 0;
 
     public ProductBasket(String accountName) {
@@ -19,51 +23,36 @@ public class ProductBasket {
     }
 
     public void addProduct(Product product) {
-        if (countProduct == productList.length) {
-            System.out.println("Невозможно добавить продукт");
-        } else {
-            for (int i = 0; i <= this.productList.length - 1; i++) {
-                if (this.productList[i] == null) {
-                    this.productList[i] = product;
-                    countProduct++;
-                    break;
-                }
-            }
-        }
+        this.productList.add(product);
+        this.countProduct++;
     }
 
     public int getTotalPrice() {
         int totalPrice = 0;
-        for (int i = 0; i <= this.productList.length - 1; i++) {
-            if (this.productList[i] != null) {
-                totalPrice += this.productList[i].getProductPrice();
-            }
+        for (Product product : this.productList) {
+            product.getProductPrice();
+            totalPrice += product.getProductPrice();
         }
         return totalPrice;
     }
 
     public void printBasket() {
         int countSpecialProduct = 0;
-
-        for (int i = 0; i <= this.productList.length - 1; i++) {
-            if (this.productList[i] != null) {
-                if (productList[i].getClass() == SimpleProduct.class) {
-                    SimpleProduct sP = (SimpleProduct) productList[i];
-                    System.out.println(sP.toString());
-                } else if (productList[i].getClass() == DiscountedProduct.class) {
-                    DiscountedProduct dP = (DiscountedProduct) productList[i];
-                    System.out.println(dP.toString());
-                } else if (productList[i].getClass() == FixPriceProduct.class) {
-                    FixPriceProduct fP = (FixPriceProduct) productList[i];
-                    System.out.println(fP.toString());
-                }
-
-                if (productList[i].isSpecial()) {
-                    countSpecialProduct++;
-                }
+        for (Product product : this.productList) {
+            if (product.getClass() == SimpleProduct.class) {
+                SimpleProduct sP = (SimpleProduct) product;
+                System.out.println(sP.toString());
+            } else if (product.getClass() == DiscountedProduct.class) {
+                DiscountedProduct dP = (DiscountedProduct) product;
+                System.out.println(dP.toString());
+            } else if (product.getClass() == FixPriceProduct.class) {
+                FixPriceProduct fP = (FixPriceProduct) product;
+                System.out.println(fP.toString());
+            }
+            if (product.isSpecial()) {
+                countSpecialProduct++;
             }
         }
-
         if (this.countProduct == 0) {
             System.out.println("В корзине пусто");
         } else {
@@ -74,21 +63,30 @@ public class ProductBasket {
 
     public boolean searchProduct(String productName) {
         boolean result = false;
-        for (int i = 0; i <= this.productList.length - 1; i++) {
-            if (this.productList[i] != null) {
-                if (this.productList[i].getProductName().equals(productName)) {
-                    result = true;
-                    break;
-                }
+        for (Product product : this.productList) {
+            if (product.getProductName().equals(productName)) {
+                result = true;
+                break;
             }
         }
         return result;
     }
 
-    public void clearBasket() {
-        for (int i = 0; i <= this.productList.length - 1; i++) {
-            this.productList[i] = null;
-            countProduct--;
+    public List<Product> deleteProduct(String productName) {
+        List<Product> deletedProducts = new LinkedList<>();
+        Iterator<Product> iterator = productList.iterator();
+        while (iterator.hasNext()) {
+            Product product = iterator.next();
+            if (product.getProductName().equals(productName)) {
+                deletedProducts.add(product);
+                iterator.remove();
+            }
         }
+        return deletedProducts;
+    }
+
+    public void clearBasket() {
+        this.productList.clear();
+        countProduct = 0;
     }
 }
