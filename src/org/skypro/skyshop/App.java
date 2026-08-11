@@ -8,9 +8,6 @@ import org.skypro.skyshop.product.FixPriceProduct;
 import org.skypro.skyshop.article.Article;
 import org.skypro.skyshop.search.BestResultNotFound;
 import org.skypro.skyshop.search.SearchEngine;
-import org.skypro.skyshop.search.Searchable;
-
-import java.util.LinkedList;
 import java.util.List;
 
 public class App {
