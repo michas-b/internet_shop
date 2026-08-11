@@ -9,7 +9,7 @@ import org.skypro.skyshop.product.FixPriceProduct;
 import java.util.*;
 
 public class ProductBasket {
-    private String final accountName;
+    private String accountName;
     private final Map<String, LinkedList<Product>> productMap = new HashMap<>();
     private int countProduct = 0;
 
