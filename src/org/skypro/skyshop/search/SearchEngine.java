@@ -1,41 +1,35 @@
 package org.skypro.skyshop.search;
 
-import org.skypro.skyshop.product.Product;
-
-import java.util.LinkedList;
+import java.util.Map;
+import java.util.TreeMap;
 
 
 public class SearchEngine implements Searchable {
-    private final LinkedList<Searchable> arreySearchable;
-
+    private Map<String, Searchable> mapSearchable = new TreeMap<>();
 
     public SearchEngine() {
-        this.arreySearchable = new LinkedList<>();
-    }
-
-    public LinkedList<Searchable> search(String query) {
-        LinkedList<Searchable> resultSearch = new LinkedList<>();
-        if (arreySearchable == null || query == null) {
-            return resultSearch;
-        } else {
-            for (Searchable searchable : arreySearchable) {
-                if (query.contains(searchable.getSearchTerm())) {
-                    resultSearch.add(searchable);
-                }
-            }
-        }
-        return resultSearch;
+        this.mapSearchable = new TreeMap<>();
     }
 
     public boolean addSearchable(Searchable searchableItem) {
         boolean result = false;
         try {
-            this.arreySearchable.add(searchableItem);
+            mapSearchable.put(searchableItem.getNameSearchable(), searchableItem);
             result = true;
         } catch (Exception e) {
             result = false;
         }
         return result;
+    }
+
+    public TreeMap<String, Searchable> search(String query) {
+        TreeMap<String, Searchable> resultSearch = new TreeMap<>();
+        if (this.mapSearchable == null || query == null) {
+            return resultSearch;
+        } else {
+            resultSearch.computeIfAbsent(query, k -> mapSearchable.get(k));
+        }
+        return resultSearch;
     }
 
     public Searchable bestSearchable(String search) throws BestResultNotFound {
@@ -44,17 +38,17 @@ public class SearchEngine implements Searchable {
         int countBestResult = 0;
         Searchable bestResult = null;
 
-        for (Searchable searchable : arreySearchable) {
+        for (Map.Entry<String, Searchable> searchableMap : mapSearchable.entrySet()) {
             count = 0;
             index = 0;
-            int indexSubString = searchable.getSearchTerm().indexOf(search, index);
+            int indexSubString = searchableMap.getValue().getSearchTerm().indexOf(search, index);
             while (indexSubString != -1) {
                 count++;
                 index = indexSubString + search.length();
-                indexSubString = searchable.getSearchTerm().indexOf(search, index);
+                indexSubString = searchableMap.getValue().getSearchTerm().indexOf(search, index);
             }
             if (count > countBestResult) {
-                bestResult = searchable;
+                bestResult = searchableMap.getValue();
                 countBestResult++;
             }
         }

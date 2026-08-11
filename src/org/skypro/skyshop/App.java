@@ -6,6 +6,7 @@ import org.skypro.skyshop.product.SimpleProduct;
 import org.skypro.skyshop.product.DiscountedProduct;
 import org.skypro.skyshop.product.FixPriceProduct;
 import org.skypro.skyshop.article.Article;
+import org.skypro.skyshop.search.BestResultNotFound;
 import org.skypro.skyshop.search.SearchEngine;
 import org.skypro.skyshop.search.Searchable;
 
@@ -13,7 +14,7 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class App {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws BestResultNotFound {
 
         SimpleProduct battery = new SimpleProduct("батарейка", 100);
         SimpleProduct toy = new SimpleProduct("игрушка", 300);
@@ -99,12 +100,11 @@ public class App {
         System.out.println("addSearchable(toyArticle) = " + searchEngine.addSearchable(toyArticle));
         System.out.println("addSearchable(car) = " + searchEngine.addSearchable(car));
         System.out.println("addSearchable(car) = " + searchEngine.addSearchable(car));
+        System.out.println();
+        System.out.println(searchEngine.search("мороженное"));
+        System.out.println();
+        System.out.println(searchEngine.bestSearchable("toy"));
 
-        for (Searchable searchable : searchEngine.search("игрушка")) {
-            if (searchable != null) {
-                System.out.println(searchable.getStringRepresentation());
-            }
-        }
 
     }
 }
