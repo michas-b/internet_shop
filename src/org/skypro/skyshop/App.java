@@ -98,10 +98,9 @@ public class App {
         System.out.println("addSearchable(car) = " + searchEngine.addSearchable(car));
         System.out.println("addSearchable(car) = " + searchEngine.addSearchable(car));
         System.out.println();
-        System.out.println(searchEngine.search("мороженное"));
+        System.out.println(searchEngine.search("battery"));
         System.out.println();
-        System.out.println(searchEngine.bestSearchable("toy"));
-
-
+        System.out.println(searchEngine.bestSearchable("battery"));
+        System.out.println();
     }
 }

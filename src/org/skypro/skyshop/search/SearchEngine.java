@@ -1,33 +1,46 @@
 package org.skypro.skyshop.search;
 
-import java.util.Map;
-import java.util.TreeMap;
+import java.util.*;
 
 
 public class SearchEngine implements Searchable {
-    private Map<String, Searchable> mapSearchable = new TreeMap<>();
+    private Set<Searchable> setSearchable = new HashSet<>();
 
     public SearchEngine() {
-        this.mapSearchable = new TreeMap<>();
+        this.setSearchable = new HashSet<>();
     }
 
     public boolean addSearchable(Searchable searchableItem) {
         boolean result = false;
         try {
-            mapSearchable.put(searchableItem.getNameSearchable(), searchableItem);
-            result = true;
+            if (!setSearchable.contains(searchableItem)) {
+                this.setSearchable.add(searchableItem);
+                result = true;
+            }
         } catch (Exception e) {
             result = false;
         }
         return result;
     }
 
-    public TreeMap<String, Searchable> search(String query) {
-        TreeMap<String, Searchable> resultSearch = new TreeMap<>();
-        if (this.mapSearchable == null || query == null) {
+    public TreeSet<Searchable> search(String query) {
+        TreeSet<Searchable> resultSearch = new TreeSet<>((s1, s2) -> {
+            int searchableLength = Integer.compare(s2.getNameSearchable().length(), s1.getNameSearchable().length());
+            if (searchableLength == 0) {
+               return s1.getNameSearchable().compareTo(s2.getNameSearchable());
+            }
+            else {
+            return searchableLength;
+            }
+        });
+        if (this.setSearchable == null || query == null) {
             return resultSearch;
         } else {
-            resultSearch.computeIfAbsent(query, k -> mapSearchable.get(k));
+            for (Searchable searchableItem : this.setSearchable) {
+                if (searchableItem.getNameSearchable().equals(query)) {
+                    resultSearch.add(searchableItem);
+                }
+            }
         }
         return resultSearch;
     }
@@ -38,17 +51,17 @@ public class SearchEngine implements Searchable {
         int countBestResult = 0;
         Searchable bestResult = null;
 
-        for (Map.Entry<String, Searchable> searchableMap : mapSearchable.entrySet()) {
+        for (Searchable searchableItem : this.setSearchable) {
             count = 0;
             index = 0;
-            int indexSubString = searchableMap.getValue().getSearchTerm().indexOf(search, index);
+            int indexSubString = searchableItem.getSearchTerm().indexOf(search, index);
             while (indexSubString != -1) {
                 count++;
                 index = indexSubString + search.length();
-                indexSubString = searchableMap.getValue().getSearchTerm().indexOf(search, index);
+                indexSubString = searchableItem.getSearchTerm().indexOf(search, index);
             }
             if (count > countBestResult) {
-                bestResult = searchableMap.getValue();
+                bestResult = searchableItem;
                 countBestResult++;
             }
         }
@@ -78,6 +91,8 @@ public class SearchEngine implements Searchable {
     public String getStringRepresentation() {
         return Searchable.super.getStringRepresentation();
     }
+
+
 }
 
 
