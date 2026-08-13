@@ -1,74 +1,85 @@
 package org.skypro.skyshop.basket;
 
+
 import org.skypro.skyshop.product.Product;
+import org.skypro.skyshop.product.SimpleProduct;
+import org.skypro.skyshop.product.DiscountedProduct;
+import org.skypro.skyshop.product.FixPriceProduct;
+
+import java.util.*;
 
 public class ProductBasket {
     private String accountName;
-    private Product[] productList = new Product[5];
+    private final Map<String, LinkedList<Product>> productMap = new HashMap<>();
     private int countProduct = 0;
 
     public ProductBasket(String accountName) {
         if (accountName == null || accountName.isEmpty()) {
             throw new IllegalArgumentException("Имя пользователя не должно быть пустым");
+        } else {
+            this.accountName = accountName;
         }
-        this.accountName = accountName;
     }
 
     public void addProduct(Product product) {
-        if (countProduct == productList.length) {
-            System.out.println("Невозможно добавить продукт");
-        } else {
-            for (int i = 0; i <= this.productList.length - 1; i++) {
-                if (this.productList[i] == null) {
-                    this.productList[i] = product;
-                    countProduct++;
-                    break;
-                }
-            }
-        }
+        this.productMap.computeIfAbsent(product.getProductName(), k -> new LinkedList<>()).add(product);
+        this.countProduct++;
     }
 
     public int getTotalPrice() {
         int totalPrice = 0;
-        for (int i = 0; i <= this.productList.length - 1; i++) {
-            if (this.productList[i] != null) {
-                totalPrice += this.productList[i].getProductPrice();
+        for (Map.Entry<String, LinkedList<Product>> allProducts : productMap.entrySet()) {
+            for (Product product : allProducts.getValue()) {
+                totalPrice += product.getProductPrice();
             }
         }
         return totalPrice;
     }
 
     public void printBasket() {
-        for (int i = 0; i <= this.productList.length - 1; i++) {
-            if (this.productList[i] != null) {
-                System.out.println(this.productList[i].getProductName() + ": " + this.productList[i].getProductPrice());
+        int countSpecialProduct = 0;
+        for (Map.Entry<String, LinkedList<Product>> allProducts : productMap.entrySet()) {
+            for (Product product : allProducts.getValue()) {
+                if (product.getClass() == SimpleProduct.class) {
+                    SimpleProduct sP = (SimpleProduct) product;
+                    System.out.println(sP);
+                } else if (product.getClass() == DiscountedProduct.class) {
+                    DiscountedProduct dP = (DiscountedProduct) product;
+                    System.out.println(dP);
+                } else if (product.getClass() == FixPriceProduct.class) {
+                    FixPriceProduct fP = (FixPriceProduct) product;
+                    System.out.println(fP);
+                }
+                if (product.isSpecial()) {
+                    countSpecialProduct++;
+                }
             }
         }
-
         if (this.countProduct == 0) {
             System.out.println("В корзине пусто");
         } else {
             System.out.println("Итого: " + this.getTotalPrice());
+            System.out.println("Специальных товаров: " + countSpecialProduct);
         }
     }
 
     public boolean searchProduct(String productName) {
-        boolean result = false;
-        for (int i = 0; i <= this.productList.length - 1; i++) {
-            if (this.productList[i] != null) {
-                if (this.productList[i].getProductName().equals(productName)) {
-                    result = true;
-                    break;
-                }
+        return this.productMap.containsKey(productName);
+    }
+
+    public List<Product> deleteProduct(String productName) {
+        List<Product> deletedProducts = new LinkedList<>();
+        if (this.productMap.containsKey(productName)) {
+            for (Product pr : this.productMap.get(productName)) {
+                deletedProducts.add(pr);
             }
+            this.productMap.remove(productName);
         }
-        return result;
+        return deletedProducts;
     }
 
     public void clearBasket() {
-        for (int i = 0; i <= this.productList.length - 1; i++) {
-            this.productList[i] = null;
-            countProduct--;
-        }
+        this.productMap.clear();
+        countProduct = 0;
     }
 }
