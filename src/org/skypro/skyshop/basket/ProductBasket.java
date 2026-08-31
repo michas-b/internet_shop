@@ -7,6 +7,7 @@ import org.skypro.skyshop.product.DiscountedProduct;
 import org.skypro.skyshop.product.FixPriceProduct;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class ProductBasket {
     private String accountName;
@@ -27,40 +28,41 @@ public class ProductBasket {
     }
 
     public int getTotalPrice() {
-        int totalPrice = 0;
-        for (Map.Entry<String, LinkedList<Product>> allProducts : productMap.entrySet()) {
-            for (Product product : allProducts.getValue()) {
-                totalPrice += product.getProductPrice();
-            }
-        }
-        return totalPrice;
+        return productMap.values().stream()
+                .flatMap(Collection::stream)
+                .mapToInt(Product::getProductPrice)
+                .sum();
     }
 
     public void printBasket() {
-        int countSpecialProduct = 0;
-        for (Map.Entry<String, LinkedList<Product>> allProducts : productMap.entrySet()) {
-            for (Product product : allProducts.getValue()) {
-                if (product.getClass() == SimpleProduct.class) {
-                    SimpleProduct sP = (SimpleProduct) product;
-                    System.out.println(sP);
-                } else if (product.getClass() == DiscountedProduct.class) {
-                    DiscountedProduct dP = (DiscountedProduct) product;
-                    System.out.println(dP);
-                } else if (product.getClass() == FixPriceProduct.class) {
-                    FixPriceProduct fP = (FixPriceProduct) product;
-                    System.out.println(fP);
-                }
-                if (product.isSpecial()) {
-                    countSpecialProduct++;
-                }
-            }
-        }
+        long countSpecialProduct = getSpecialCount();
         if (this.countProduct == 0) {
             System.out.println("В корзине пусто");
         } else {
+            productMap.values().stream()
+                    .flatMap(Collection::stream)
+                    .forEach(product -> {
+                        if (product.getClass() == SimpleProduct.class) {
+                            SimpleProduct sP = (SimpleProduct) product;
+                            System.out.println(sP);
+                        } else if (product.getClass() == DiscountedProduct.class) {
+                            DiscountedProduct dP = (DiscountedProduct) product;
+                            System.out.println(dP);
+                        } else if (product.getClass() == FixPriceProduct.class) {
+                            FixPriceProduct fP = (FixPriceProduct) product;
+                            System.out.println(fP);
+                        }
+                    });
             System.out.println("Итого: " + this.getTotalPrice());
             System.out.println("Специальных товаров: " + countSpecialProduct);
         }
+    }
+
+    private long getSpecialCount() {
+        return productMap.values().stream()
+                .flatMap(Collection::stream)
+                .filter(Product::isSpecial)
+                .count();
     }
 
     public boolean searchProduct(String productName) {
@@ -70,9 +72,9 @@ public class ProductBasket {
     public List<Product> deleteProduct(String productName) {
         List<Product> deletedProducts = new LinkedList<>();
         if (this.productMap.containsKey(productName)) {
-            for (Product pr : this.productMap.get(productName)) {
-                deletedProducts.add(pr);
-            }
+            deletedProducts = this.productMap.get(productName)
+                    .stream()
+                    .collect(Collectors.toCollection(LinkedList::new));
             this.productMap.remove(productName);
         }
         return deletedProducts;

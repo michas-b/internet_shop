@@ -1,6 +1,7 @@
 package org.skypro.skyshop.search;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 
 public class SearchEngine implements Searchable {
@@ -24,7 +25,7 @@ public class SearchEngine implements Searchable {
     }
 
     public TreeSet<Searchable> search(String query) {
-        TreeSet<Searchable> resultSearch = new TreeSet<>((s1, s2) -> {
+        Comparator<Searchable> comparator = (s1, s2) -> {
             int searchableLength = Integer.compare(s2.getNameSearchable().length(), s1.getNameSearchable().length());
             if (searchableLength == 0) {
                return s1.getNameSearchable().compareTo(s2.getNameSearchable());
@@ -32,17 +33,13 @@ public class SearchEngine implements Searchable {
             else {
             return searchableLength;
             }
-        });
+        };
         if (this.setSearchable == null || query == null) {
-            return resultSearch;
-        } else {
-            for (Searchable searchableItem : this.setSearchable) {
-                if (searchableItem.getNameSearchable().equals(query)) {
-                    resultSearch.add(searchableItem);
-                }
-            }
+            return new TreeSet<>(comparator);
         }
-        return resultSearch;
+        return this.setSearchable.stream()
+                    .filter(item -> item.getNameSearchable().equals(query))
+                    .collect(Collectors.toCollection(() -> new TreeSet<>(comparator)));
     }
 
     public Searchable bestSearchable(String search) throws BestResultNotFound {
